@@ -1,25 +1,56 @@
-# سامانه پرسش از اسناد (RAG) با Django و LangChain
+# Document Question Answering System (RAG) | Django & LangChain
 
-این پروژه یک سامانه هوشمند برای مدیریت و پرسش از اسناد (فرمت docx) با استفاده از مدل‌های زبانی بزرگ است.
+An intelligent document management and question-answering application built with **Django**, **LangChain**, and **Large Language Models (LLMs)**.
 
-## پیش‌نیازها
-- Docker و Docker Compose
-- ثبت نام در سایت OpenRouter و دریافت API Key
+The system enables users to manage DOCX documents and interact with their content through natural language queries using a Retrieval-Augmented Generation (RAG) pipeline.
 
-## مراحل راه‌اندازی
+## Prerequisites
 
-۱. ابتدا ریپازیتوری را Clone کرده یا از حالت فشرده خارج کنید.
-۲. یک فایل `.env` در مسیر اصلی پروژه (کنار manage.py) ایجاد کنید و متغیرهای زیر را در آن قرار دهید:
+- Docker and Docker Compose
+- An [OpenRouter](https://openrouter.ai/) account and API key
+
+## Installation & Setup
+
+1. Clone the repository:
+
+   ```bash
+   git clone <repository-url>
+   cd <project-directory>
+   ```
+
+2. Create a `.env` file in the project root (alongside `manage.py`) and configure the required environment variables:
+
+   ```env
    OPENROUTER_API_KEY=your_api_key_here
    SECRET_KEY=your_django_secret_key
+   ```
 
-۳. دستور زیر را برای بیلد و اجرای کانتینرها وارد کنید:
+3. Build and start the application using Docker Compose:
+
+   ```bash
    docker-compose up --build -d
+   ```
 
-۴. مایگریشن‌های دیتابیس را اعمال کنید:
+4. Apply database migrations:
+
+   ```bash
    docker-compose exec web python manage.py migrate
+   ```
 
-۵. یک کاربر ارشد (Superuser) برای ورود به پنل ادمین بسازید:
+5. Create a Django superuser:
+
+   ```bash
    docker-compose exec web python manage.py createsuperuser
+   ```
 
-۶. پروژه در آدرس `http://localhost:8000/admin` در دسترس خواهد بود.
+6. Access the Django admin panel:
+
+   **http://localhost:8000/admin**
+
+## Tech Stack
+
+- **Backend:** Python, Django
+- **LLM Integration:** LangChain, OpenRouter
+- **Architecture:** Retrieval-Augmented Generation (RAG)
+- **Containerization:** Docker, Docker Compose
+- **Document Format:** DOCX
